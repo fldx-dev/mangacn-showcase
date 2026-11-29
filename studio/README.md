@@ -2,7 +2,7 @@
 
 A demo creator dashboard for a made-up manga studio, built with
 [mangacn](https://www.mangacn.com) components from the `@mangacn` shadcn registry. All names and
-content are invented. Auth is fake: any email and password log in.
+content are invented. Auth is fake: any email and password log in (sign-up asks for an 8-character password).
 
 ## Routes
 
@@ -13,7 +13,7 @@ content are invented. Auth is fake: any email and password log in.
 | `/welcome` | First-run onboarding, shown once after sign-up; skippable |
 | `/app` | Overview: stat cards, two screentone charts, the readers' activity feed; an ink-splash loader while the (fake, delayed) data streams in. Redirects to `/login` without the cookie |
 | `/app/files` | Folder tree and file table, plus a chapter upload; picked files stay in the browser |
-| `/app/settings` | Public profile, password and account settings; saving shows a toast, nothing is sent |
+| `/app/settings` | Public profile, password, notification and reading settings; saving shows a toast, nothing is sent |
 
 ## mangacn items
 
@@ -22,9 +22,10 @@ content are invented. Auth is fake: any email and password log in.
 | `theme`, `theme-blueline` | Every page (site theme) |
 | `login-02` (`LoginForm`) | `/login` |
 | `signup-02` (`SignupForm`) | `/signup` |
-| `sidebar-08` (`ui/sidebar`, `NavSecondary`, header pattern) | `/app/*` |
+| `sidebar-08` (`AppSidebar` with Studio's data, `ui/sidebar`, header pattern) | `/app/*` |
+| `link` (`lib/link.tsx`, swapped to `next/link`) | every block link |
 | `manga-frame`, `halftone-background`, `focus-lines`, `sfx-text` | `/`, `/login`, `/signup` |
-| `panel` | `/`, `/forgot-password`, `/app` (chart panels) |
+| `panel` | `/`, `/app` (chart panels) |
 | `chart`, `chart-tones` | `/app` (bar charts filled with screentone) |
 | `activity-01` (`ActivityStats`, `ActivityFeed`; `stat-card`, `timeline`, `toggle-group`, `badge`) | `/app` |
 | `ink-splash-loader` | `/app` (Suspense fallback) |
@@ -37,7 +38,7 @@ content are invented. Auth is fake: any email and password log in.
 | `button`, `avatar`, `breadcrumb`, `separator` (and the blocks' other ui deps) | across pages |
 
 Studio's sample data (series, files, readers, settings) lives in `lib/studio-data.ts`; the
-blocks' own `*-data.ts` samples stay installed and unused. Installed files are kept as shipped; workarounds are logged in [FINDINGS.md](FINDINGS.md).
+blocks' own `*-data.ts` samples stay installed and unused. Installed files are kept as shipped (except `lib/link.tsx`, swapped to `next/link` as mangacn's installation docs say); workarounds are logged in [FINDINGS.md](FINDINGS.md).
 Design notes: [DESIGN.md](DESIGN.md).
 
 ## Run

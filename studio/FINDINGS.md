@@ -3,7 +3,17 @@
 Things found while building Studio with mangacn items used as installed. Each item was worked
 around in site code; no installed file was edited.
 
+**Update 2026-11-29:** the items were re-installed from the public registry after mangacn PRs
+#55–#61. Each entry now starts with its status: **Fixed upstream in mangacn PR #NN (workaround
+removed)**, or **Still open** with the reason. Entries 20 and 21 are new, found while moving to
+the fixed items.
+
 ## 1. login-02 / signup-02: the route page cannot pass anything to the form
+
+**Fixed upstream in mangacn PR #60 and #61 (workaround removed).** The block's page now
+installs as an example under `app/(mangacn-examples)/examples/`, which Studio deletes, so
+`/login` and `/signup` are Studio's own routes by design rather than replacements; the forms take
+`title`, `description`, `providers` and `footer`.
 
 - **What happened:** `app/login/page.tsx` renders `<LoginForm />` with no props (same for
   `app/signup/page.tsx` and `<SignupForm />`). The form spreads `form` props, so it can take an
@@ -11,181 +21,199 @@ around in site code; no installed file was edited.
   ("Inkpot Studio") and its link home.
 - **Repro:** `npx shadcn@latest add @mangacn/login-02`, then try to wire a server action without
   editing `app/login/page.tsx`.
-- **Workaround:** Studio replaces both route pages with site code that composes the untouched
-  form: `<LoginForm action={signIn} />`.
+- **Workaround (before):** Studio replaced both route pages with site code composing the
+  untouched form. **Now:** the pages pass `action`, `title`, `description` and `providers={null}`.
 - **Suggested fix:** keep the forms as the reusable part and say in the page comment that the page
   is a demo to replace; or ship the page as a component that takes `formProps` and a `brand` slot.
 
 ## 2. login-02 / signup-02: inputs have no `name`
 
+**Fixed upstream in mangacn PR #55 (no workaround to remove).** Every input submits under its
+`id` (`email`, `password`; `name`, `confirm-password` on signup). Studio's fake auth still
+ignores the values on purpose.
+
 - **What happened:** the inputs carry `id` but no `name`, so a submitted `FormData` is empty and a
   server action cannot read the email or password.
-- **Repro:** read `components/login-form.tsx` / `components/signup-form.tsx`: no `<Input>` has a
-  `name=` attribute, and the browser only puts named controls in `FormData`.
-- **Workaround:** none needed for Studio: its fake auth ignores the values on purpose.
-- **Suggested fix:** add `name="email"`, `name="password"` (and `name`, `confirm-password` on
-  signup), matching stock shadcn's intent for real forms.
+- **Workaround:** none was needed.
 
 ## 3. login-02: "Forgot your password?" links to a route the block does not ship
 
-- **What happened:** the form links to `/forgot-password`, which 404s after install.
-- **Repro:** install login-02, click "Forgot your password?".
-- **Workaround:** Studio adds `app/forgot-password/page.tsx` (a short memo pointing back to login).
-- **Suggested fix:** link to `#`, or take the href as a prop.
+**Fixed upstream in mangacn PR #55 (workaround removed).** The link is drawn only when
+`forgotPasswordHref` is set. Studio does not set it and `app/forgot-password/` is deleted.
+
+- **What happened:** the form linked to `/forgot-password`, which 404s after install.
+- **Workaround (before):** Studio added `app/forgot-password/page.tsx` (a short memo).
 
 ## 4. login-02 / signup-02: copy and the GitHub button are fixed
 
-- **What happened:** title, description, placeholders ("John Doe", "m@example.com") and the
-  "with GitHub" button are hardcoded; the GitHub button has no handler or prop. signup-02 says
-  "Must be at least 8 characters long" but the input has no `minLength`.
-- **Workaround:** Studio leaves them as shipped and adds a "demo desk" note under each form.
-- **Suggested fix:** props for title/description, an optional `socialProviders` slot, and
-  `minLength={8}` where the hint promises it.
+**Fixed upstream in mangacn PR #55 and #61 (workaround removed), except the placeholders:
+Still open.** `title`, `description` and `providers` are props now, and signup's password has
+`minLength={8}`. Studio puts its "demo desk" note in `description` (the extra paragraph under
+each form is gone) and passes `providers={null}` to drop the dead GitHub button. Still open: the
+placeholders ("John Doe", "m@example.com") and the field labels are fixed. Studio leaves them.
+
+- **What happened:** title, description, placeholders and the "with GitHub" button were
+  hardcoded; the GitHub button had no handler; the "at least 8 characters" hint had no
+  `minLength`.
+- **Repro (open part):** read `components/signup-form.tsx`: `placeholder="John Doe"` and
+  `placeholder="m@example.com"` are literals.
+- **Suggested fix:** take the placeholders as props, or drop them (the labels already name the
+  fields).
 
 ## 5. sidebar-08: `AppSidebar` hardcodes its sample data
 
-- **What happened:** the nav sections, projects, support links and user live in a `const data`
-  inside `components/app-sidebar.tsx`; the component takes only `Sidebar` props.
-- **Workaround:** Studio composes its own `components/studio/studio-sidebar.tsx` from the
-  installed `ui/sidebar` parts and the block's `NavSecondary`; `AppSidebar` is left installed and
-  unused.
-- **Suggested fix:** take `data` (or `navMain`, `user`, ...) as props, defaulting to the sample.
+**Fixed upstream in mangacn PR #61 (workaround removed).** `components/studio/studio-sidebar.tsx`
+is now a thin client wrapper that renders the installed `AppSidebar` with Studio's `brand`,
+`navMain`, `projects`, `navSecondary` and `user` (and `collapsible="icon"`), instead of a sidebar
+composed from `ui/sidebar` parts. Two side effects are logged as 20 and 21.
+
+- **What happened:** the nav sections, projects, support links and user lived in a `const data`
+  inside `components/app-sidebar.tsx`; the component took only `Sidebar` props.
 
 ## 6. sidebar-08: `NavMain` has no current-page state and uses plain `<a>`
 
-- **What happened:** `isActive` on an item only sets the collapsible's `defaultOpen`; nothing
-  sets `SidebarMenuButton`'s `isActive`, so the current page is never inked. Links are `<a href>`,
-  so every click is a full page load in Next.
-- **Workaround:** Studio renders its own menu with `isActive={pathname === url}`,
-  `aria-current="page"` and `next/link` as the button's `render`.
-- **Suggested fix:** split "open" and "current" (`defaultOpen` vs `isActive`), and accept a link
-  component or a `renderLink` prop.
+**Fixed upstream in mangacn PR #56 and #58 (workaround removed).** `isActive` on an item now
+inks the button and sets `aria-current="page"`; Studio sets it from `usePathname()`. Links go
+through `lib/link.tsx`, which Studio swaps to `next/link` as the installation docs say; a
+Playwright click on the sidebar's Files link changes the route without a document reload.
+
+- **What happened:** `isActive` only set the collapsible's `defaultOpen`; links were `<a href>`,
+  so every click was a full page load.
 
 ## 7. sidebar-08: `NavUser`'s "Log out" does nothing
 
-- **What happened:** the account menu's items (Upgrade, Account, Billing, Notifications, Log out)
-  are `DropdownMenuItem`s with no handlers or props to pass one.
-- **Workaround:** Studio's sidebar footer shows the user and a `Log out` `SidebarMenuButton`
-  inside a `<form action={signOut}>`.
-- **Suggested fix:** an `onLogout` prop (or `actions` slot) on `NavUser`.
+**Fixed upstream in mangacn PR #61 (workaround removed).** Studio passes
+`userActions={{ onLogout, onAccount, onNotifications }}`: Log out calls the `signOut` server
+action (lands on `/login`), Account and Notifications open `/app/settings`. The site footer
+(user row plus a `Log out` form button) is gone; the block's account menu is back. "Upgrade to
+Pro" and "Billing" have no Studio meaning and still do nothing: see 21.
 
 ## 8. sidebar-08: installs an unguarded demo route
 
-- **What happened:** the block writes `app/dashboard/page.tsx`. In an app with auth this is a
-  second, unprotected shell beside the real one.
-- **Workaround:** Studio deletes `app/dashboard/`.
-- **Suggested fix:** note it in the install output, or target a path under the docs' examples.
+**Fixed upstream in mangacn PR #60 (workaround kept: Studio still deletes the example).** The page now installs at
+`app/(mangacn-examples)/examples/sidebar-08/page.tsx` instead of `app/dashboard/`, so it no longer
+takes an app route; it is still a public route, and Studio deletes the whole
+`app/(mangacn-examples)/` group after each add.
 
 ## 9. Installed files fail `next lint` defaults (eslint-config-next 16)
 
-- **What happened:** `npm run lint` fails right after install:
-  - `@next/next/no-html-link-for-pages` on `<a href="/">` in login-02's and signup-02's pages and
-    in sidebar-08's `app-sidebar.tsx`;
-  - `react-hooks/set-state-in-effect` on `hooks/use-mobile.ts` (the initial `setIsMobile` call in
-    the effect).
-- **Repro:** `create-next-app@16`, `shadcn init`, add the three blocks, `npm run lint`.
-- **Workaround:** the two pages are replaced by site code (finding 1). For the two kept files,
-  `eslint.config.mjs` turns off the one rule per file.
-- **Suggested fix:** use `next/link` in Next-targeted blocks (or a framework-neutral link prop);
-  in `use-mobile`, read the media query with `useSyncExternalStore`.
+**Fixed upstream in mangacn PR #57, #58 and #59 (workaround removed).** `app-sidebar.tsx` renders
+its links through `lib/link.tsx`, and `hooks/use-mobile.ts` reads the media query with
+`useSyncExternalStore`. Both per-file rule overrides are gone from `eslint.config.mjs`;
+`npm run lint` passes with eslint-config-next's defaults only.
+
+- **What happened:** `@next/next/no-html-link-for-pages` on `<a href="/">` in the blocks, and
+  `react-hooks/set-state-in-effect` on `hooks/use-mobile.ts`.
 
 ## 10. `shadcn add` stops on an overwrite prompt after `shadcn init`
 
-- **What happened:** `shadcn init` (base-nova) writes stock `components/ui/button.tsx`; adding
-  login-02 / signup-02 / sidebar-08 then asks "The file button.tsx already exists. Would you like
-  to overwrite?" even with `--yes`, and the install stops there in a non-interactive shell.
-- **Repro:** `create-next-app@16`, `npx shadcn@latest init -d`, add the registry, then
-  `npx shadcn@latest add @mangacn/login-02 --yes`.
-- **Workaround:** re-run with `--overwrite` (mangacn's button replaces stock's).
-- **Suggested fix:** say so in the install docs (`--overwrite` after `init`), or ship a mangacn
-  init/preset that does not write stock ui files first.
+**Documented upstream (installation docs, commit 363a76b; no code change).** The installation
+page explains the prompt and every install line on the site carries `--overwrite`. Studio's
+re-install used `--overwrite` as documented; nothing to remove.
 
 ## 11. Vertical `Separator` at small heights draws as a curve
 
-- **What happened:** in sidebar-08's header (`data-vertical:h-4`), the hand-drawn separator bows
-  into a ")" shape next to the trigger, which reads like a stray bracket.
-- **Repro:** the `/app` header in `.shots/app-overview-1280.png`.
-- **Workaround:** left as shipped.
-- **Suggested fix:** scale `ink-bowing` with the line's length, or keep short separators straight.
+**Fixed upstream in mangacn PR #56 (no workaround to remove).** `ink-frame` scales a line's
+roughness and bowing by its length under 64 px; the header separator beside the trigger is now
+a straight stroke (`.shots/app-overview-1280.png`).
 
 ## 12. Dashboard blocks each install an unguarded demo route
 
-- **What happened:** activity-01, file-manager-01, upload-01, settings-01, profile-01 and
-  onboarding-01 write `app/activity`, `app/files`, `app/upload`, `app/settings`, `app/profile`
-  and `app/onboarding`. In an app with auth they are public copies beside the real pages, and
-  four of them (files, upload, settings, profile) say in a comment to move the content into
-  "sidebar-07's shell" whatever sidebar the app uses.
-- **Repro:** `npx shadcn@latest add @mangacn/settings-01`, then open `/settings` signed out.
-- **Workaround:** Studio deletes the six routes and renders the blocks' components from its own
-  pages under `/app` (as in finding 8).
-- **Suggested fix:** as finding 8: say so in the install output, or ship the page as an example
-  only (no `registry:page` target).
+**Fixed upstream in mangacn PR #60 (workaround kept: Studio still deletes the examples).** activity-01,
+file-manager-01, upload-01, settings-01, profile-01 and onboarding-01 (and login-02, signup-02)
+now write `app/(mangacn-examples)/examples/<block>/page.tsx` instead of `app/activity` and
+friends, so nothing collides with Studio's routes. They are still public pages, and Studio
+deletes the group.
 
 ## 13. profile-01 / upload-01 fail `react-hooks/set-state-in-effect`
 
-- **What happened:** `npm run lint` fails right after install: `components/profile-form.tsx`
-  (`setPreview(undefined)` in the photo effect) and `components/upload-form.tsx` (`setRunning`
-  and the announcement in the "run ended" effect).
-- **Repro:** add both blocks to a `create-next-app@16` project, `npm run lint`.
-- **Workaround:** `eslint.config.mjs` turns the rule off for those two files.
-- **Suggested fix:** derive the preview URL with `useMemo` plus a cleanup effect; end the
-  upload run inside the interval's `setUploads` updater instead of a watching effect.
+**Fixed upstream in mangacn PR #57 and #59 (workaround removed).** Both files lint clean; the override
+for them in `eslint.config.mjs` is gone.
 
 ## 14. settings-01 / profile-01 / upload-01: a save is announced to screen readers only
 
-- **What happened:** Save, Save password and Publish set an `sr-only` `role="status"`; a sighted
-  user sees nothing happen.
-- **Repro:** the block's `/settings`, press Save.
-- **Workaround:** Studio passes `onSave` / `onSaveProfile` / `onSavePassword` / `onPublish` and
-  shows a sonner toast from site code (`components/studio/desk-forms.tsx`).
+**Still open.** The re-installed forms still put "Settings saved" / "Profile saved" in an
+`sr-only` `role="status"` and show nothing visible; no PR in #55–#61 touched it. Studio keeps the
+sonner toasts on `onSave` / `onSaveProfile` / `onSavePassword` / `onPublish`
+(`components/studio/desk-forms.tsx`).
+
 - **Suggested fix:** a visible inline status beside the button (or a toast option), keeping the
   live region.
 
 ## 15. onboarding-01: no skip, and its last link 404s by default
 
-- **What happened:** the flow has no Skip / "later" action or prop. The summary's "Go to
-  library" uses `libraryHref`, which defaults to `/library`, a route nothing installs.
-- **Repro:** install onboarding-01, finish the flow, click "Go to library".
-- **Workaround:** Studio passes `libraryHref="/app"` and adds "Skip for now" in its own
-  `/welcome` page header (a form posting a server action that clears the first-run cookie).
-- **Suggested fix:** an `onSkip` prop (rendered beside Back), and a default href of `/` or a
-  required prop.
+**Fixed upstream in mangacn PR #61 (workaround removed) for the skip; the default href: Still
+open.**
+Studio passes `onSkip`, which runs the `skipOnboarding` server action (clears the first-run
+cookie, redirects to `/app`); the page header's own Skip form is gone. Studio uses `onSkip`, not
+`skipHref="/app"`, so the cookie is cleared before `/app` is requested and the proxy does not
+bounce back to `/welcome`. Still open: `libraryHref` defaults to `/library`, so Studio still
+passes `libraryHref="/app"`.
+
+- **Repro (open part):** install onboarding-01 without library-page, finish the flow, click
+  "Go to library": 404.
+- **Suggested fix:** default `libraryHref` to `/`, or make it required.
 
 ## 16. onboarding-01 / settings-01 / profile-01 / activity-01: reader copy is fixed
 
-- **What happened:** the blocks are written for a reader app: onboarding-01's title, intro
-  ("your library is ready"), "I mostly read", the daily reading reminder and the genre list;
-  settings-01's "Your shelves, comments and reading history"; profile-01's "What other readers
-  see"; activity-01's kinds (`reading | comments | follows`), filter labels and "Recent
-  activity" heading. None of it is a prop, so a creator dashboard reads slightly off.
-- **Workaround:** Studio keeps the copy and picks data that fits it (the activity feed is
-  Lantern Tide's readers reading, commenting and following).
-- **Suggested fix:** `title` / `description` props per block, and `filters` / `kindLabels`
-  props on `ActivityFeed` with the reader set as default.
+**Still open, except activity-01's filters (fixed upstream in mangacn PR #61; Studio needed no
+workaround there).** activity-01's `ActivityFeed` now
+takes `filters` and `kindLabels`; Studio's feed is readers reading, commenting and following, so
+the reader defaults fit and it passes neither. Still open: the feed's "Recent activity" heading,
+onboarding-01's title, intro, device question and genres, settings-01's and profile-01's card
+copy ("Your shelves, comments and reading history", "What other readers see") are not props.
+Studio keeps that copy.
+
+- **Repro (open part):** read `components/activity-feed.tsx` (`Recent activity` literal) and
+  `components/onboarding-flow.tsx` (title and genres from `onboarding-data.ts`, no props).
+- **Suggested fix:** `title` / `description` props per block (and a `heading` on
+  `ActivityFeed`), reader copy as the default.
 
 ## 17. activity-01: `ActivityStats` uses a fixed element id
 
-- **What happened:** the section's heading id is the literal `activity-stats-title`, so two
-  `ActivityStats` on one page share an id (and the second section is labelled by the first).
-- **Repro:** render `<ActivityStats />` twice; check `aria-labelledby`.
-- **Workaround:** none needed: Studio renders it once.
-- **Suggested fix:** `React.useId()`, as `ActivityFeed` already does.
+**Fixed upstream in mangacn PR #56 (no workaround to remove).** The heading id comes from
+`React.useId()`.
 
 ## 18. sonner: follows `next-themes`, but nothing installs its provider
 
-- **What happened:** the Toaster reads `useTheme()` from `next-themes`; without a
-  `ThemeProvider` (mangacn's theme does not set one up) the theme is `undefined`, so it falls
-  back to `"system"` and sonner follows the OS dark setting while the site stays light.
-- **Repro:** read `components/ui/sonner.tsx`: `const { theme = "system" } = useTheme()`, passed to
-  sonner's `theme`; with no provider that is always `"system"` (read from the code, not run
-  under a dark OS).
-- **Workaround:** Studio passes `theme="light"` (the Toaster spreads its props last).
-- **Suggested fix:** mention the provider in the docs, or read the `.dark` class on `<html>`.
+**Still open in code (docs fixed upstream in mangacn PR #56); workaround kept on purpose.** `components/ui/sonner.tsx`
+is unchanged (the re-install skipped it as identical); the docs now show wrapping the app in
+`next-themes`' `ThemeProvider`. Studio has no dark mode, so it keeps `theme="light"` on the
+Toaster rather than adding a provider.
+
+- **Repro:** `components/ui/sonner.tsx` still reads `const { theme = "system" } = useTheme()`;
+  without a provider the toast follows the OS theme.
+- **Suggested fix:** read the `.dark` class on `<html>` when there is no provider.
 
 ## 19. settings-01 and profile-01 both edit the display name
 
-- **What happened:** settings-01's Account section and profile-01's Public profile each have a
-  required "Display name" field, so on one settings page the same value is edited twice.
-- **Workaround:** Studio shows both blocks as shipped on `/app/settings`, filled from one value.
-- **Suggested fix:** let settings-01 hide a section or field (`sections={[...]}`), or drop the
-  display name from one of the two blocks.
+**Fixed upstream in mangacn PR #61 (workaround removed).** Studio passes
+`sections={["notifications", "reading", "danger"]}` to `SettingsForm`, so the display name is
+edited once, in profile-01's Public profile. Sections are all-or-nothing: dropping `account` also
+drops email, language and time zone, which Studio's settings page no longer shows.
+
+## 20. sidebar-08 with client-side links: the phone sheet stays open after a navigation (new)
+
+**Still open.** With `lib/link.tsx` swapped to `next/link`, the layout (and `SidebarProvider`'s
+`openMobile`) survives a navigation, so at 375 px picking Files in the sheet changes the page
+underneath while the sheet stays open. Before the swap every click was a full load, which closed
+it. Checked with Playwright on a build without the workaround: the dialog was still open after
+the route changed.
+
+- **Workaround:** `studio-sidebar.tsx` calls `setOpenMobile(false)` in an effect on
+  `usePathname()`. It is narrower than the old site code (which closed on any click): tapping
+  the item for the page already shown changes no pathname, so the sheet stays open.
+- **Suggested fix:** `NavMain`, `NavProjects`, `NavSecondary` and the brand button close the
+  mobile sheet on click (as the old site code did), or `ui/sidebar` closes it on navigation.
+
+## 21. sidebar-08: no way to drop the Projects group or unused account-menu items (new)
+
+**Still open.** `NavProjects` always draws its "Projects" label and a "More" row with no handler;
+each project's menu (View, Share, Delete) has no handlers either, and `projects={[]}` leaves the
+label and "More". In the account menu, an item without its handler still shows and does nothing
+("Upgrade to Pro", "Billing" in Studio).
+
+- **Workaround:** Studio passes its one series as the only project (linking to `/app/files`) and
+  leaves the dead rows as shipped.
+- **Suggested fix:** hide `NavProjects` when `projects` is empty (or a `showMore` / `onMore`
+  prop), and draw an account-menu item only when its handler is given.

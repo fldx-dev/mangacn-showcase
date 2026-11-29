@@ -9,8 +9,8 @@ import { signUp } from "@/app/actions";
 
 export const metadata: Metadata = { title: "Sign up" };
 
-// signup-02's split screen, composed in site code so the untouched form gets the fake sign-in
-// sign-up action (the block's page renders <SignupForm /> with no props; see FINDINGS.md).
+// signup-02's split screen as Studio's own route (the block's page installs as an example, which
+// Studio deletes): the form gets the fake sign-up action and Studio's copy.
 export default function SignupPage() {
   return (
     <main className="grid min-h-svh lg:grid-cols-2">
@@ -20,10 +20,12 @@ export default function SignupPage() {
         </div>
         <div className="flex flex-1 items-center justify-center">
           <div className="w-full max-w-xs">
-            <SignupForm action={signUp} />
-            <p className="mt-6 text-center text-xs text-muted-foreground">
-              Demo desk: nothing you type is stored.
-            </p>
+            <SignupForm
+              action={signUp}
+              title="Open your desk"
+              description="Demo desk: nothing you type is stored."
+              providers={null}
+            />
           </div>
         </div>
       </div>
