@@ -3,8 +3,8 @@ import { StudioProfileForm, StudioSettingsForm } from "@/components/studio/desk-
 
 export const metadata: Metadata = { title: "Settings" };
 
-// profile-01 (the public profile and password) above settings-01 (account, notifications,
-// reading). Saving shows a toast; nothing leaves the browser.
+// profile-01 (the public profile and password) above settings-01 (notifications, reading and
+// the danger zone; its account section is dropped, since the profile edits the display name). Saving shows a toast; nothing leaves the browser.
 export default function SettingsPage() {
   return (
     <>

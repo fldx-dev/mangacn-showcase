@@ -37,6 +37,8 @@ export function StudioSettingsForm() {
   return (
     <SettingsForm
       defaultValues={studioSettings}
+      // profile-01 above edits the display name; settings-01's account section would repeat it.
+      sections={["notifications", "reading", "danger"]}
       onSave={() => toast.success("Settings saved", { description: DEMO_NOTE })}
       onDeleteAccount={() =>
         toast("Account deletion requested", {
