@@ -17,7 +17,7 @@ components from the public `@mangacn` shadcn registry. Next 16, React 19, Tailwi
 Installed with `npx shadcn@latest add @mangacn/<item>`:
 `theme`, `theme-sepia` (site theme), `library-page`, `series-page`, `chapter-list`,
 `volume-grid`, `panel`, `caption-box`, `speech-bubble`, `reader`, `spread-viewer`, `page-turn`,
-`page-number`, plus what they pull in (sidebar-07 and sidebar, character-card, manga-frame, stamp,
+`page-number`, `link` (`lib/link.tsx`, swapped to `next/link`), plus what they pull in (sidebar-07 and sidebar, character-card, manga-frame, stamp,
 tabs, item, progress, card, empty, breadcrumb, button, drawer, kbd, sfx-text, ink-frame, ink-mark,
 panel-grid, aspect-ratio and others).
 

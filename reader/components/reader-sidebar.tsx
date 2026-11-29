@@ -18,9 +18,9 @@ import {
 } from "@/components/ui/sidebar";
 import type { Motif } from "@/lib/covers";
 
-// Inkwell's navigation, built from mangacn's sidebar primitives. sidebar-07's AppSidebar (which
-// library-page imports) hardcodes a studio's sample data and takes no props, so the site draws
-// its own; see FINDINGS.md.
+// Inkwell's navigation, built from mangacn's sidebar primitives. sidebar-07's AppSidebar now takes
+// its data as props, but it always draws a team switcher and a signed-in user's menu, which a
+// reading site without accounts has no use for, so the site draws its own; see FINDINGS.md.
 
 const MOTIF_ICON: Record<Motif, React.ReactNode> = {
   lighthouse: <LampIcon />,

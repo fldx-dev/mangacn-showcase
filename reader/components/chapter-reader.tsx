@@ -152,6 +152,7 @@ export function ChapterReader({
         chapter={chapter}
         pages={pages}
         chapters={chapters}
+        latest={!complete}
         direction={DIRECTION}
         single={single}
         page={reader.page}
