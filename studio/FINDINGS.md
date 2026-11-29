@@ -46,8 +46,8 @@ ignores the values on purpose.
 
 ## 4. login-02 / signup-02: copy and the GitHub button are fixed
 
-**Mostly fixed upstream in mangacn PR #55 and #61 (workaround removed); placeholders still
-open.** `title`, `description` and `providers` are props now, and signup's password has
+**Fixed upstream in mangacn PR #55 and #61 (workaround removed), except the placeholders:
+Still open.** `title`, `description` and `providers` are props now, and signup's password has
 `minLength={8}`. Studio puts its "demo desk" note in `description` (the extra paragraph under
 each form is gone) and passes `providers={null}` to drop the dead GitHub button. Still open: the
 placeholders ("John Doe", "m@example.com") and the field labels are fixed. Studio leaves them.
@@ -55,6 +55,10 @@ placeholders ("John Doe", "m@example.com") and the field labels are fixed. Studi
 - **What happened:** title, description, placeholders and the "with GitHub" button were
   hardcoded; the GitHub button had no handler; the "at least 8 characters" hint had no
   `minLength`.
+- **Repro (open part):** read `components/signup-form.tsx`: `placeholder="John Doe"` and
+  `placeholder="m@example.com"` are literals.
+- **Suggested fix:** take the placeholders as props, or drop them (the labels already name the
+  fields).
 
 ## 5. sidebar-08: `AppSidebar` hardcodes its sample data
 
@@ -86,7 +90,7 @@ Pro" and "Billing" have no Studio meaning and still do nothing: see 21.
 
 ## 8. sidebar-08: installs an unguarded demo route
 
-**Fixed upstream in mangacn PR #60; Studio still deletes the example.** The page now installs at
+**Fixed upstream in mangacn PR #60 (workaround kept: Studio still deletes the example).** The page now installs at
 `app/(mangacn-examples)/examples/sidebar-08/page.tsx` instead of `app/dashboard/`, so it no longer
 takes an app route; it is still a public route, and Studio deletes the whole
 `app/(mangacn-examples)/` group after each add.
@@ -115,7 +119,7 @@ a straight stroke (`.shots/app-overview-1280.png`).
 
 ## 12. Dashboard blocks each install an unguarded demo route
 
-**Fixed upstream in mangacn PR #60; Studio still deletes the examples.** activity-01,
+**Fixed upstream in mangacn PR #60 (workaround kept: Studio still deletes the examples).** activity-01,
 file-manager-01, upload-01, settings-01, profile-01 and onboarding-01 (and login-02, signup-02)
 now write `app/(mangacn-examples)/examples/<block>/page.tsx` instead of `app/activity` and
 friends, so nothing collides with Studio's routes. They are still public pages, and Studio
@@ -123,7 +127,7 @@ deletes the group.
 
 ## 13. profile-01 / upload-01 fail `react-hooks/set-state-in-effect`
 
-**Fixed upstream in mangacn PR #57 (workaround removed).** Both files lint clean; the override
+**Fixed upstream in mangacn PR #57 and #59 (workaround removed).** Both files lint clean; the override
 for them in `eslint.config.mjs` is gone.
 
 ## 14. settings-01 / profile-01 / upload-01: a save is announced to screen readers only
@@ -138,21 +142,32 @@ sonner toasts on `onSave` / `onSaveProfile` / `onSavePassword` / `onPublish`
 
 ## 15. onboarding-01: no skip, and its last link 404s by default
 
-**Skip fixed upstream in mangacn PR #61 (workaround removed); the default href is still open.**
+**Fixed upstream in mangacn PR #61 (workaround removed) for the skip; the default href: Still
+open.**
 Studio passes `onSkip`, which runs the `skipOnboarding` server action (clears the first-run
 cookie, redirects to `/app`); the page header's own Skip form is gone. Studio uses `onSkip`, not
 `skipHref="/app"`, so the cookie is cleared before `/app` is requested and the proxy does not
 bounce back to `/welcome`. Still open: `libraryHref` defaults to `/library`, so Studio still
 passes `libraryHref="/app"`.
 
+- **Repro (open part):** install onboarding-01 without library-page, finish the flow, click
+  "Go to library": 404.
+- **Suggested fix:** default `libraryHref` to `/`, or make it required.
+
 ## 16. onboarding-01 / settings-01 / profile-01 / activity-01: reader copy is fixed
 
-**Partly fixed upstream in mangacn PR #61; mostly still open.** activity-01's `ActivityFeed` now
+**Still open, except activity-01's filters (fixed upstream in mangacn PR #61; Studio needed no
+workaround there).** activity-01's `ActivityFeed` now
 takes `filters` and `kindLabels`; Studio's feed is readers reading, commenting and following, so
 the reader defaults fit and it passes neither. Still open: the feed's "Recent activity" heading,
 onboarding-01's title, intro, device question and genres, settings-01's and profile-01's card
 copy ("Your shelves, comments and reading history", "What other readers see") are not props.
 Studio keeps that copy.
+
+- **Repro (open part):** read `components/activity-feed.tsx` (`Recent activity` literal) and
+  `components/onboarding-flow.tsx` (title and genres from `onboarding-data.ts`, no props).
+- **Suggested fix:** `title` / `description` props per block (and a `heading` on
+  `ActivityFeed`), reader copy as the default.
 
 ## 17. activity-01: `ActivityStats` uses a fixed element id
 
@@ -161,10 +176,14 @@ Studio keeps that copy.
 
 ## 18. sonner: follows `next-themes`, but nothing installs its provider
 
-**Docs fixed upstream in mangacn PR #56; workaround kept on purpose.** `components/ui/sonner.tsx`
+**Still open in code (docs fixed upstream in mangacn PR #56); workaround kept on purpose.** `components/ui/sonner.tsx`
 is unchanged (the re-install skipped it as identical); the docs now show wrapping the app in
 `next-themes`' `ThemeProvider`. Studio has no dark mode, so it keeps `theme="light"` on the
 Toaster rather than adding a provider.
+
+- **Repro:** `components/ui/sonner.tsx` still reads `const { theme = "system" } = useTheme()`;
+  without a provider the toast follows the OS theme.
+- **Suggested fix:** read the `.dark` class on `<html>` when there is no provider.
 
 ## 19. settings-01 and profile-01 both edit the display name
 
@@ -182,7 +201,8 @@ it. Checked with Playwright on a build without the workaround: the dialog was st
 the route changed.
 
 - **Workaround:** `studio-sidebar.tsx` calls `setOpenMobile(false)` in an effect on
-  `usePathname()`.
+  `usePathname()`. It is narrower than the old site code (which closed on any click): tapping
+  the item for the page already shown changes no pathname, so the sheet stays open.
 - **Suggested fix:** `NavMain`, `NavProjects`, `NavSecondary` and the brand button close the
   mobile sheet on click (as the old site code did), or `ui/sidebar` closes it on navigation.
 
