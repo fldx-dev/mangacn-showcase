@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 
 // A contact form told as a conversation. Nothing leaves the browser: there is no backend.
 
-const STUDIO: ChatAuthor = { id: "studio", name: "Oriha Sumi" };
+const STUDIO: ChatAuthor = { id: "studio", name: "Oriha (studio inbox)" };
 const YOU: ChatAuthor = { id: "you", name: "You" };
 
 // Fixed times, so the server and the browser render the same greeting.
