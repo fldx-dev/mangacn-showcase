@@ -8,8 +8,8 @@
     "cw": 375,
     "title": "Library | Inkwell",
     "h1": "Library",
-    "progress": null,
-    "single": null,
+    "progress": "Chapter 9, page 11 of 28",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -21,8 +21,8 @@
     "cw": 375,
     "title": "Library | Inkwell",
     "h1": "Library",
-    "progress": null,
-    "single": null,
+    "progress": "Chapter 9, page 11 of 28",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -35,7 +35,7 @@
     "title": "The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -48,7 +48,7 @@
     "title": "The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -61,7 +61,7 @@
     "title": "The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -74,7 +74,7 @@
     "title": "Paper Kite Courier | Inkwell",
     "h1": "Paper Kite Courier",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -87,7 +87,7 @@
     "title": "Ninth Floor Orchestra | Inkwell",
     "h1": "Ninth Floor Orchestra",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -100,7 +100,7 @@
     "title": "Page not found | Inkwell",
     "h1": "Not on any shelf",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -113,7 +113,7 @@
     "title": "Page not found | Inkwell",
     "h1": "Not on any shelf",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -126,7 +126,7 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 1 of 24",
-    "single": "true",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -139,7 +139,7 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 10 of 24",
-    "single": "true",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -152,7 +152,7 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 24 of 24",
-    "single": "true",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -165,7 +165,9 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 4 of 24",
-    "single": "true",
+    "newStamps": [
+      "NEW"
+    ],
     "overflow": false
   },
   {
@@ -178,7 +180,20 @@
     "title": "Chapter 8: Every Address · Paper Kite Courier | Inkwell",
     "h1": "Paper Kite Courier, chapter 8: Every Address",
     "progress": "Page 34 of 34",
-    "single": "true",
+    "newStamps": [],
+    "overflow": false
+  },
+  {
+    "width": 375,
+    "route": "/series/paper-kite-courier/8?page=99",
+    "label": "drawer-series-end",
+    "status": 200,
+    "sw": 375,
+    "cw": 375,
+    "title": "Chapter 8: Every Address · Paper Kite Courier | Inkwell",
+    "h1": "Paper Kite Courier, chapter 8: Every Address",
+    "progress": "Page 34 of 34",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -191,7 +206,7 @@
     "title": "Page not found | Inkwell",
     "h1": "Not on any shelf",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -203,8 +218,8 @@
     "cw": 1280,
     "title": "Library | Inkwell",
     "h1": "Library",
-    "progress": null,
-    "single": null,
+    "progress": "Chapter 9, page 11 of 28",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -217,7 +232,7 @@
     "title": "The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -230,7 +245,7 @@
     "title": "The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -243,7 +258,7 @@
     "title": "The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -256,7 +271,7 @@
     "title": "Paper Kite Courier | Inkwell",
     "h1": "Paper Kite Courier",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -269,7 +284,7 @@
     "title": "Ninth Floor Orchestra | Inkwell",
     "h1": "Ninth Floor Orchestra",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -282,7 +297,7 @@
     "title": "Page not found | Inkwell",
     "h1": "Not on any shelf",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -295,7 +310,7 @@
     "title": "Page not found | Inkwell",
     "h1": "Not on any shelf",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -308,7 +323,7 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 1 of 24",
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -321,7 +336,7 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 11 of 24",
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -334,7 +349,7 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 24 of 24",
-    "single": null,
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -347,7 +362,9 @@
     "title": "Chapter 3: A Ship With No Name · The Saltglass Keeper | Inkwell",
     "h1": "The Saltglass Keeper, chapter 3: A Ship With No Name",
     "progress": "Page 5 of 24",
-    "single": null,
+    "newStamps": [
+      "NEW"
+    ],
     "overflow": false
   },
   {
@@ -360,7 +377,20 @@
     "title": "Chapter 8: Every Address · Paper Kite Courier | Inkwell",
     "h1": "Paper Kite Courier, chapter 8: Every Address",
     "progress": "Page 34 of 34",
-    "single": null,
+    "newStamps": [],
+    "overflow": false
+  },
+  {
+    "width": 1280,
+    "route": "/series/paper-kite-courier/8?page=99",
+    "label": "drawer-series-end",
+    "status": 200,
+    "sw": 1280,
+    "cw": 1280,
+    "title": "Chapter 8: Every Address · Paper Kite Courier | Inkwell",
+    "h1": "Paper Kite Courier, chapter 8: Every Address",
+    "progress": "Page 34 of 34",
+    "newStamps": [],
     "overflow": false
   },
   {
@@ -373,7 +403,7 @@
     "title": "Page not found | Inkwell",
     "h1": "Not on any shelf",
     "progress": null,
-    "single": null,
+    "newStamps": [],
     "overflow": false
   }
 ]
