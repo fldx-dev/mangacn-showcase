@@ -3,6 +3,21 @@
 Problems met while using mangacn items as installed. No registry file was edited; each
 workaround lives in site code.
 
+Status after re-installing the fixed items from the public registry (character-card,
+chat-thread, thought-bubble, manga-frame, caption-box, vertical-text, ink-arrow, ink-mark, and
+the new `link`, all with `--overwrite`; `lib/link.tsx` then swapped to `next/link` as the
+installation docs' "Client-side navigation" says):
+
+| # | Finding | Status | Site workaround |
+|---|---|---|---|
+| 1 | character-card plain `<a>` | Fixed upstream in mangacn PR #58 | Removed: the card now links through `lib/link.tsx` (next/link) |
+| 2 | character-card stamp fixed size, horizontal | Still open | Kept: short Latin status words |
+| 3 | character-card portrait must be an image URL | Still open | Kept: SVG files in `public/works/` |
+| 4 | chat-thread install stops on the `button.tsx` prompt | Documented upstream | Kept: install with `--overwrite`, which the docs now prescribe |
+| 5 | chat-thread initials take punctuation | Fixed upstream in mangacn PR #56 | Removed: author is "Oriha (studio inbox)" again |
+| 6 | chat-thread `at` required | Still open | Kept: greeting reads as an earlier auto-reply |
+| 7 | character-card ruby in a system font | Fixed upstream in mangacn PR #56 | None existed; nothing to remove |
+
 ## 1. character-card: `href` renders a plain `<a>`, so every card click is a full page load
 
 - **What happened:** the card's link is a hard-coded `<a href>`. In a Next.js app, clicking a
@@ -13,6 +28,11 @@ workaround lives in site code.
 - **Workaround:** none in site code short of not using `href`; kept `href` for the hit area.
 - **Suggested fix:** accept a `linkAs`/`render` prop (or `asChild`-style slot) for the name
   link, defaulting to `<a>`.
+- **Status: Fixed upstream in mangacn PR #58 (workaround removed).** The card renders its link
+  through `lib/link.tsx`, installed by `@mangacn/link` and swapped here to
+  `export { default as Link } from "next/link";`. Checked with Playwright: on `/works`,
+  `window.__marker = 1`, click a card; the detail page still has `__marker === 1` and no new
+  document request was made.
 
 ## 2. character-card: the status stamp is fixed at `size="sm"`, horizontal, so most words are illegible
 
@@ -26,6 +46,8 @@ workaround lives in site code.
   in zoomed crops at 375px and 1280px.
 - **Suggested fix:** pass through stamp props (`statusProps`, or `statusSize` and
   `statusVertical`), or turn on `vertical` automatically for one to three CJK characters.
+- **Status: Still open.** The re-installed card still presses `<Stamp size="sm">` with no size
+  or `vertical` pass-through; the short-word workaround stays.
 
 ## 3. character-card: `portrait` must be an image URL, unlike manga-frame
 
@@ -36,6 +58,7 @@ workaround lives in site code.
 - **Workaround:** six SVG files in `public/works/`, referenced by URL.
 - **Suggested fix:** let `portrait` also take a `ReactNode` that is passed to manga-frame as
   its scene.
+- **Status: Still open.** `portrait` is still `{ src, alt }` only; the SVG files stay.
 
 ## 4. chat-thread: `shadcn add --yes` stops on the `button.tsx` overwrite prompt
 
@@ -49,6 +72,9 @@ workaround lives in site code.
   taking mangacn's version (InkFrame outline) was safe.
 - **Suggested fix:** document that mangacn replaces `ui/button`, or ship it under its own name
   so it never collides with the stock file.
+- **Status: Documented upstream.** The installation docs now say mangacn's button replaces
+  `components/ui/button.tsx` and that every install line carries `--overwrite`; the re-install
+  here used it. Not a code change, so nothing to remove.
 
 ## 5. chat-thread: avatar initials take punctuation
 
@@ -59,6 +85,9 @@ workaround lives in site code.
 - **Workaround:** named the author "Oriha Sumi" (initials OS).
 - **Suggested fix:** take initials from letter characters only (`/p{L}/u`), or accept an
   `initials` field on `ChatAuthor`.
+- **Status: Fixed upstream in mangacn PR #56 (workaround removed).** Initials now come from
+  letters and numbers only. The author is named "Oriha (studio inbox)" again and the avatar
+  shows "OS" (see `.shots/contact-sent-*.png`).
 
 ## 6. chat-thread: seed messages need a fixed date, so a demo thread shows two days
 
@@ -69,6 +98,8 @@ workaround lives in site code.
 - **Workaround:** accepted; the greeting reads as an earlier auto-reply.
 - **Suggested fix:** let `at` be optional (no date line or time for that message), or add a
   `hideDates` prop for scripted threads.
+- **Status: Still open.** `at` is still required on `ChatMessage`; the greeting keeps its
+  fixed date.
 
 ## 7. character-card: the ruby reading falls back to a system font
 
@@ -79,6 +110,9 @@ workaround lives in site code.
 - **Workaround:** none from site code without overriding the card's internals; left as is.
 - **Suggested fix:** set the `rt` in `font-dialogue` (which falls through to
   `--font-dialogue-ja`) or a dedicated `--font-ruby` token.
+- **Status: Fixed upstream in mangacn PR #56 (no workaround to remove).** The `rt` is now
+  `font-dialogue`; CDP `CSS.getPlatformFontsForNode` on `/works/lantern-tide` reports Yusei
+  Magic (custom font) for its kana.
 
 ## Review fixes (PR #3)
 
@@ -97,3 +131,8 @@ workaround lives in site code.
 - `shadcn init` writes `--font-sans: var(--font-sans)` into `globals.css` while the
   create-next-app layout sets Geist on `--font-geist-sans`, so the body font falls back.
   Fixed in `app/layout.tsx` by naming the Geist variable `--font-sans`, as the reference app does.
+- Playwright's default headless shell (Chromium 159.0.8154.6) freezes the `/contact` tab after
+  the second chat answer: the renderer stops responding (even `Debugger.pause` gets no reply),
+  on this branch and on main alike. Full Chrome 158 and the new headless mode (channel
+  `chromium`, same 159 build) ran the flow 3 of 3 times without it, so it is a browser bug, not
+  the app's. `scripts/shoot.mjs` now launches with `channel: "chromium"`.

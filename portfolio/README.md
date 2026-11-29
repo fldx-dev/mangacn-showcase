@@ -28,6 +28,7 @@ series, character and line of text is original; the portraits are hand-written S
 | `caption-box` | `/` intro and desk panel; `/works/[slug]` logline; `/blog` excerpts; `/blog/[slug]` pull lines; `/contact` confirmation |
 | `vertical-text` | `/blog` post spines; `/blog/[slug]` title; `/contact` heading |
 | `chat-thread` | `/contact` conversation (with `useChatThread`) |
+| `link` | `lib/link.tsx`, swapped to `next/link`: character-card links navigate client-side |
 
 Dependencies pulled in by those items (`ink-frame`, `card`, `speech-bubble`, `power-gauge`,
 `stamp`, `emanata`, and for chat-thread `message-scroller`, `message`, `bubble`, `marker`,

@@ -32,7 +32,8 @@ async function contactFlow(page, width) {
   console.log(width, "/contact (sent)", ok ? "OK" : "OVERFLOW", m.scrollWidth, m.clientWidth);
 }
 
-const browser = await chromium.launch();
+// channel "chromium" (new headless): the default headless shell (Chromium 159) freezes the /contact page mid-flow.
+const browser = await chromium.launch({ channel: "chromium" });
 const results = [];
 for (const width of WIDTHS) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
