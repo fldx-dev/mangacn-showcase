@@ -35,3 +35,17 @@ npm run build
 ```
 
 Screenshots at 375px and 1280px are in `.shots/`.
+
+## Deploy
+
+Vercel, one project per app:
+
+1. New Vercel project from this repository, **Root Directory** `reader` (framework preset Next.js, default build settings).
+2. Environment variable for Production: `NEXT_PUBLIC_SITE_URL=https://reader.mangacn.com`.
+3. Domain: add `reader.mangacn.com` to the project.
+
+`NEXT_PUBLIC_SITE_URL` sets `metadataBase` (canonical links, Open Graph image URLs), `robots.txt`
+and `sitemap.xml` (`lib/site.ts`). Without it a Vercel production deploy falls back to
+`https://$VERCEL_PROJECT_PRODUCTION_URL` and a preview to `https://$VERCEL_URL` (so previews work
+without config) and a local build to `http://localhost:3000`. It is read at
+build time: redeploy after changing it.

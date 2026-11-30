@@ -7,7 +7,8 @@ import { SfxText } from "@/components/sfx-text";
 import { StudioMark } from "@/components/studio/studio-mark";
 import { signUp } from "@/app/actions";
 
-export const metadata: Metadata = { title: "Sign up" };
+// Fake auth screen: kept out of search results.
+export const metadata: Metadata = { title: "Sign up", robots: { index: false, follow: false } };
 
 // signup-02's split screen as Studio's own route (the block's page installs as an example, which
 // Studio deletes): the form gets the fake sign-up action and Studio's copy.

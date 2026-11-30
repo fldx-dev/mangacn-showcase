@@ -49,3 +49,20 @@ npm run dev    # http://localhost:3000
 npm run lint
 npm run build
 ```
+
+## Deploy
+
+Vercel, one project per app:
+
+1. New Vercel project from this repository, **Root Directory** `studio` (framework preset Next.js, default build settings).
+2. Environment variable for Production: `NEXT_PUBLIC_SITE_URL=https://studio.mangacn.com`.
+3. Domain: add `studio.mangacn.com` to the project.
+
+`NEXT_PUBLIC_SITE_URL` sets `metadataBase` (canonical links, Open Graph image URLs), `robots.txt`
+and `sitemap.xml` (`lib/site.ts`). Without it a Vercel production deploy falls back to
+`https://$VERCEL_PROJECT_PRODUCTION_URL` and a preview to `https://$VERCEL_URL` (so previews work
+without config) and a local build to `http://localhost:3000`. It is read at
+build time: redeploy after changing it.
+
+`/login`, `/signup`, `/welcome` and everything under `/app` carry `noindex, nofollow` (the dashboard
+is fake); `robots.txt` still allows crawling so that tag can be read, and the sitemap lists `/` only.

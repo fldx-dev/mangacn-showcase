@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { StudioMark } from "@/components/studio/studio-mark";
 import { WelcomeFlow } from "@/components/studio/welcome-flow";
 
-export const metadata: Metadata = { title: "Welcome" };
+// Fake auth screen: kept out of search results.
+export const metadata: Metadata = { title: "Welcome", robots: { index: false, follow: false } };
 
 // First run, shown once after sign-up (proxy.ts sends /app here while the flag cookie is set).
 // The flow's own "Skip for now" clears the flag and opens the dashboard.
