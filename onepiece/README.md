@@ -41,10 +41,13 @@ Vercel, its own project, **deployed from a local checkout that has the artwork**
 2. Environment variable for Production: `NEXT_PUBLIC_SITE_URL=https://onepiece.mangacn.com`.
 3. Domain: add `onepiece.mangacn.com` to the project.
 4. Put the artwork in `public/posters/`, `public/forms/` and `public/story/` locally.
-5. From the repository root (Vercel's monorepo docs say not to run the CLI from the app folder when
-   Root Directory is set): `vercel link --repo` once and pick this project, then
-   `vercel deploy --prod`. `onepiece/.vercelignore` takes precedence over `.gitignore`, so the
-   artwork uploads; check one poster URL on the live site after the first deploy.
+5. From the repository root: `vercel link --repo` once and pick this project, then
+   `vercel deploy --prod`. Vercel's monorepo docs say to run `vercel link --repo` from the
+   repository root and that Root Directory applies to the CLI; they do not say where `deploy` must
+   run, so this is the documented route, not a tested one. They also say a project-level
+   `.vercelignore` takes precedence over one at the repository root; `onepiece/.vercelignore` does
+   not exclude the artwork folders (`.gitignore` does). After the first deploy, open one poster URL
+   (e.g. `/posters/luffy.<ext>`) on the live site: if it 404s, the art did not upload.
 
 Do not rely on a git-connected deploy for production: the artwork is not in the repository, so a
 deploy built from git renders the typeset fallback art instead. Turn off automatic production

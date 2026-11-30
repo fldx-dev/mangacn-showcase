@@ -34,6 +34,7 @@ Steps per app:
 
 `reader`, `studio` and `portfolio` deploy from git as usual. `onepiece` goes live with its series
 artwork, which is not in git: deploy it with `vercel deploy --prod` from a local checkout that has
-the artwork (from the repository root after `vercel link --repo`; see
+the artwork (from the repository root after `vercel link --repo`, per Vercel's monorepo docs; untested, so check
+a poster URL after the first deploy; see
 [onepiece/README.md](onepiece/README.md#deploy)). A git-connected deploy of `onepiece` has no artwork
 and shows the typeset fallback art.
