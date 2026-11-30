@@ -32,3 +32,24 @@ npm run build   # production build
 ```
 
 Next.js 16, React 19, Tailwind CSS 4.
+
+## Deploy
+
+Vercel, its own project, **deployed from a local checkout that has the artwork**, not from git:
+
+1. New Vercel project, **Root Directory** `onepiece` (framework preset Next.js, default build settings).
+2. Environment variable for Production: `NEXT_PUBLIC_SITE_URL=https://onepiece.mangacn.com`.
+3. Domain: add `onepiece.mangacn.com` to the project.
+4. Put the artwork in `public/posters/`, `public/forms/` and `public/story/` locally.
+5. From the repository root (Vercel's monorepo docs say not to run the CLI from the app folder when
+   Root Directory is set): `vercel link --repo` once and pick this project, then
+   `vercel deploy --prod`. `onepiece/.vercelignore` takes precedence over `.gitignore`, so the
+   artwork uploads; check one poster URL on the live site after the first deploy.
+
+Do not rely on a git-connected deploy for production: the artwork is not in the repository, so a
+deploy built from git renders the typeset fallback art instead. Turn off automatic production
+deploys from git (or leave the project unconnected) so a push does not replace the CLI deploy.
+
+`NEXT_PUBLIC_SITE_URL` sets `metadataBase` (canonical links, Open Graph image URLs), `robots.txt`
+and `sitemap.xml` (`lib/site.ts`). Without it a Vercel deploy falls back to `https://$VERCEL_URL`
+and a local build to `http://localhost:3000`. It is read at build time: redeploy after changing it.
