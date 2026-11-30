@@ -1,9 +1,14 @@
 /**
- * Where the site is served from, without a trailing slash. Set NEXT_PUBLIC_SITE_URL in production;
- * a Vercel preview falls back to its own deployment URL, local builds to localhost.
- * VERCEL_URL is server-only, so import this from server code (metadata, robots, sitemap).
+ * Where the site is served from, without a trailing slash. Set NEXT_PUBLIC_SITE_URL in production.
+ * Without it, a Vercel production deploy uses the project's production domain (never its own
+ * *.vercel.app deployment host), a preview its deployment URL, and a local build localhost.
+ * The VERCEL_* variables are server-only, so import this from server code (metadata, robots, sitemap).
  */
+const VERCEL_HOST =
+  process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+    : process.env.VERCEL_URL;
+
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")
+  process.env.NEXT_PUBLIC_SITE_URL || (VERCEL_HOST ? `https://${VERCEL_HOST}` : "http://localhost:3000")
 ).replace(/\/+$/, "");

@@ -35,24 +35,30 @@ Next.js 16, React 19, Tailwind CSS 4.
 
 ## Deploy
 
-Vercel, its own project, **deployed from a local checkout that has the artwork**, not from git:
+Vercel, its own project, **deployed with the CLI from a local `onepiece/` folder that has the
+artwork. This project must stay unconnected to Git**: the artwork is not in the repository, so any
+Git-triggered deploy would build without it and replace production with the typeset fallback art.
+(The other three apps are Git-connected projects with Root Directory set; this one is not.)
 
-1. New Vercel project, **Root Directory** `onepiece` (framework preset Next.js, default build settings).
-2. Environment variable for Production: `NEXT_PUBLIC_SITE_URL=https://onepiece.mangacn.com`.
-3. Domain: add `onepiece.mangacn.com` to the project.
-4. Put the artwork in `public/posters/`, `public/forms/` and `public/story/` locally.
-5. From the repository root: `vercel link --repo` once and pick this project, then
-   `vercel deploy --prod`. Vercel's monorepo docs say to run `vercel link --repo` from the
-   repository root and that Root Directory applies to the CLI; they do not say where `deploy` must
-   run, so this is the documented route, not a tested one. They also say a project-level
-   `.vercelignore` takes precedence over one at the repository root; `onepiece/.vercelignore` does
-   not exclude the artwork folders (`.gitignore` does). After the first deploy, open one poster URL
-   (e.g. `/posters/luffy.<ext>`) on the live site: if it 404s, the art did not upload.
+1. Put the artwork in `public/posters/`, `public/forms/` and `public/story/` of your local
+   `onepiece/` folder.
+2. From inside `onepiece/`: `vercel link` and create a new project. No Root Directory setting is
+   needed, because the CLI runs in the app folder. Do not connect a Git repository, now or later.
+3. In the project: environment variable for Production `NEXT_PUBLIC_SITE_URL=https://onepiece.mangacn.com`,
+   and the domain `onepiece.mangacn.com`.
+4. From inside `onepiece/`: `vercel deploy --prod`. Only this folder is uploaded, filtered by
+   `onepiece/.vercelignore`, which (unlike `.gitignore`) does not exclude the artwork folders.
+   Repeat this step for every update; nothing redeploys the site from Git.
 
-Do not rely on a git-connected deploy for production: the artwork is not in the repository, so a
-deploy built from git renders the typeset fallback art instead. Turn off automatic production
-deploys from git (or leave the project unconnected) so a push does not replace the CLI deploy.
+Untested: no `vercel` command was run while writing this, so the upload of the artwork, the
+`.vercelignore` behaviour and the production env var are unverified. Check after the first deploy
+(a poster must return 200; use the extension your file has):
+
+```bash
+curl -sI https://onepiece.mangacn.com/posters/luffy.webp | head -1   # expect HTTP/2 200
+```
 
 `NEXT_PUBLIC_SITE_URL` sets `metadataBase` (canonical links, Open Graph image URLs), `robots.txt`
-and `sitemap.xml` (`lib/site.ts`). Without it a Vercel deploy falls back to `https://$VERCEL_URL`
-and a local build to `http://localhost:3000`. It is read at build time: redeploy after changing it.
+and `sitemap.xml` (`lib/site.ts`). Without it a production deploy falls back to
+`https://$VERCEL_PROJECT_PRODUCTION_URL`, a preview to `https://$VERCEL_URL` and a local build to
+`http://localhost:3000`. It is read at build time: redeploy after changing it.
